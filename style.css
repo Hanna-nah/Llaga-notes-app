@@ -1,0 +1,114 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', sans-serif;
+    background:#DDE5D8;
+    color:#1F3A5F;
+    padding:30px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:2.2rem;
+}
+
+.input-section{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+textarea{
+    width:100%;
+    min-height:140px;
+    padding:15px;
+    font-size:16px;
+    line-height:1.8;
+
+    resize:vertical;
+
+    border:none;
+    border-radius:12px;
+
+    background:white;
+    box-shadow:0 3px 8px rgba(0,0,0,0.08);
+
+    white-space:pre-wrap;
+}
+
+.input-section button{
+    align-self:flex-end;
+    background:#F4A261;
+    color:white;
+    font-weight:bold;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+.note{
+    background:white;
+    padding:20px;
+    margin-bottom:18px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.note.pinned{
+    background:#FFF8DC;
+    border-left:8px solid #E9C46A;
+}
+
+.note-title{
+    font-size:17px;
+    line-height:1.8;
+    text-align:left;
+    white-space:pre-wrap;
+    word-wrap:break-word;
+    color:#1F3A5F;
+}
+
+.note-buttons{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.note-buttons button:nth-child(1){
+    background:#84A98C;
+    color:white;
+}
+
+.note-buttons button:nth-child(2){
+    background:#E76F51;
+    color:white;
+}
+
+.note-buttons button:nth-child(3){
+    background:#E9C46A;
+    color:#333;
+}
