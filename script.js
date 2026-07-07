@@ -10,7 +10,9 @@ const supabaseClient = createClient(
 
 let editingNoteId = null;
 
+// ===============================
 // LOAD NOTES
+// ===============================
 async function loadNotes() {
 
     const { data, error } = await supabaseClient
@@ -25,16 +27,29 @@ async function loadNotes() {
     }
 
     const notesList = document.getElementById("notesList");
-
     notesList.innerHTML = "";
 
     data.forEach(note => {
 
+        const formattedDate = new Date(note.created_at).toLocaleDateString(
+            "en-US",
+            {
+                weekday: "short",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            }
+        );
+
         notesList.innerHTML += `
             <div class="note ${note.pinned ? "pinned" : ""}">
 
+                <div class="note-date">
+                    ${formattedDate}
+                </div>
+
                 <div class="note-title">
-                    ${note.title}
+                    ${note.title.replace(/\n/g, "<br>")}
                 </div>
 
                 <div class="note-buttons">
@@ -58,7 +73,9 @@ async function loadNotes() {
     });
 }
 
+// ===============================
 // ADD OR UPDATE NOTE
+// ===============================
 async function addNote() {
 
     const input = document.getElementById("noteInput");
@@ -87,7 +104,6 @@ async function addNote() {
         alert("✅ Note updated successfully!");
 
         editingNoteId = null;
-
         document.getElementById("saveBtn").textContent = "Add Note";
 
     } else {
@@ -115,7 +131,9 @@ async function addNote() {
     loadNotes();
 }
 
+// ===============================
 // EDIT NOTE
+// ===============================
 async function editNote(id) {
 
     const { data, error } = await supabaseClient
@@ -130,7 +148,6 @@ async function editNote(id) {
     }
 
     document.getElementById("noteInput").value = data.title;
-
     document.getElementById("saveBtn").textContent = "Update Note";
 
     editingNoteId = id;
@@ -141,7 +158,9 @@ async function editNote(id) {
     });
 }
 
+// ===============================
 // DELETE NOTE
+// ===============================
 async function deleteNote(id) {
 
     const confirmed = confirm(
@@ -166,7 +185,9 @@ async function deleteNote(id) {
     loadNotes();
 }
 
+// ===============================
 // PIN / UNPIN
+// ===============================
 async function togglePin(id, currentStatus) {
 
     const { error } = await supabaseClient
@@ -182,7 +203,107 @@ async function togglePin(id, currentStatus) {
     }
 
     loadNotes();
+
 }
 
-// START APP
+// ===============================
+// DICTIONARY API
+// ===============================
+
+async function searchWord() {
+
+    const word = document.getElementById("dictionaryInput").value.trim();
+
+    if (word === "") {
+        alert("Please enter a word.");
+        return;
+    }
+
+    const result = document.getElementById("dictionaryResult");
+
+    result.innerHTML = "Searching...";
+
+    try {
+
+        const response = await fetch(
+            `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`
+        );
+
+        const data = await response.json();
+
+        if (!Array.isArray(data) || data.length === 0) {
+
+            result.innerHTML = "❌ Word not found.";
+            return;
+
+        }
+
+        result.innerHTML = `
+            <h3>${data[0].word}</h3>
+
+            <p>
+                <strong>Meaning:</strong><br>
+                ${data[0].meanings[0].definitions[0].definition}
+            </p>
+        `;
+
+    }
+    catch (error) {
+
+        console.log(error);
+
+        result.innerHTML = "Unable to connect to Dictionary API.";
+
+    }
+
+}
+
+// ===============================
+// RANDOM BIBLE VERSE API
+// ===============================
+
+// ===============================
+// RANDOM BIBLE VERSE API
+// ===============================
+
+async function getVerse() {
+
+    const result = document.getElementById("activityResult");
+
+    result.innerHTML = "Loading random verse...";
+
+    try {
+
+        const response = await fetch(
+            "https://labs.bible.org/api/?passage=random&type=json"
+        );
+
+        const data = await response.json();
+
+        result.innerHTML = `
+            <h3>📖 Random Bible Verse</h3>
+
+            <p style="font-size:18px; line-height:1.8;">
+                "${data[0].text}"
+            </p>
+
+            <p>
+                <strong>
+                    ${data[0].bookname}
+                    ${data[0].chapter}:${data[0].verse}
+                </strong>
+            </p>
+        `;
+
+    }
+    catch(error){
+
+        console.error(error);
+
+        result.innerHTML = "Unable to load Bible verse.";
+
+    }
+
+}
+// Start the app
 loadNotes();
